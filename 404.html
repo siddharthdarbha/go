@@ -216,7 +216,7 @@
   var link = null;
   var COUNTRIES = ["Argentina","Australia","Brazil","Canada","Colombia","Croatia","Denmark","Egypt","Indonesia","India","Ireland","Japan","Malaysia","New Zealand","Peru","Philippines","Poland","Romania","Singapore","United Arab Emirates","United Kingdom","United States","Uruguay","Vietnam"];
   $("countries").innerHTML = COUNTRIES.map(function(c){ return '<option value="'+c+'">'; }).join("");
-  var EU_UK = ["austria","belgium","bulgaria","croatia","cyprus","czech republic","czechia","denmark","estonia","finland","france","germany","greece","hungary","ireland","italy","latvia","lithuania","luxembourg","malta","netherlands","the netherlands","holland","poland","portugal","romania","slovakia","slovenia","spain","sweden","iceland","liechtenstein","norway","switzerland","united kingdom","uk","great britain","england","scotland","wales","northern ireland"];
+  var EU_UK = ["austria","belgium","bulgaria","croatia","cyprus","czech republic","czechia","denmark","estonia","finland","france","germany","greece","hungary","ireland","italy","latvia","lithuania","luxembourg","malta","netherlands","the netherlands","holland","poland","portugal","romania","slovakia","slovenia","spain","sweden","iceland","liechtenstein","norway","switzerland","united kingdom","uk","great britain","england","scotland","wales","northern ireland","canada"];
   function isEU(c){ return EU_UK.indexOf(String(c||"").trim().toLowerCase()) !== -1; }
   $("country").addEventListener("input", function(){ $("fl-mkt").style.display = isEU(this.value) ? "flex" : "none"; });
 
