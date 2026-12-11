@@ -133,9 +133,10 @@
         <input id="desig" name="desig" type="text" autocomplete="organization-title" placeholder="e.g. Backend Engineer at Acme" required maxlength="160">
         <div class="msg">Please enter your job title.</div>
       </div>
+      <label class="consent" id="fl-mkt" style="display:none"><input id="mkt" type="checkbox"><span>Email me about other roles that suit me (optional). Unsubscribe any time.</span></label>
       <button type="submit" id="go"><span class="spin"></span><span id="go-t">Continue</span></button>
       <p class="fine" id="err" style="display:none;color:var(--err)">Something went wrong on our side. Please try again.</p>
-      <p class="fine">By continuing, you agree to our <a href="#" id="open-privacy">privacy notice</a>.</p>
+      <p class="fine">By continuing, you confirm you've read our <a href="#" id="open-privacy">privacy notice</a>.</p>
     </form>
   </main>
 
@@ -164,10 +165,11 @@
   <p>SeeClear collects the details on this form to process your application and to contact you about this and similar roles.</p>
   <ul>
     <li>We store your name, email, country, job title, the link you used and the time you visited.</li>
-    <li>We don't sell your data. We share it only with the hiring platform you apply to.</li>
+    <li>We don't sell your data. We share it with our service providers, and with the platform you apply to only where needed to confirm your referral.</li>
+    <li>We keep it until you ask us to delete it, or three years after our last contact.</li>
     <li>To see, correct or delete your data, email talent@seeclearstudio.com and we'll act within 30 days.</li>
   </ul>
-  <p>Your application itself is handled by the hiring platform under its own privacy notice.</p>
+  <p>Your application itself is handled by the hiring platform under its own privacy notice. <a href="/privacy" target="_blank" rel="noopener" style="color:var(--charcoal)">Read the full privacy notice</a>.</p>
   <form method="dialog"><button>Close</button></form>
 </dialog>
 
@@ -214,6 +216,9 @@
   var link = null;
   var COUNTRIES = ["Argentina","Australia","Brazil","Canada","Colombia","Croatia","Denmark","Egypt","Indonesia","India","Ireland","Japan","Malaysia","New Zealand","Peru","Philippines","Poland","Romania","Singapore","United Arab Emirates","United Kingdom","United States","Uruguay","Vietnam"];
   $("countries").innerHTML = COUNTRIES.map(function(c){ return '<option value="'+c+'">'; }).join("");
+  var EU_UK = ["austria","belgium","bulgaria","croatia","cyprus","czech republic","czechia","denmark","estonia","finland","france","germany","greece","hungary","ireland","italy","latvia","lithuania","luxembourg","malta","netherlands","the netherlands","holland","poland","portugal","romania","slovakia","slovenia","spain","sweden","iceland","liechtenstein","norway","switzerland","united kingdom","uk","great britain","england","scotland","wales","northern ireland"];
+  function isEU(c){ return EU_UK.indexOf(String(c||"").trim().toLowerCase()) !== -1; }
+  $("country").addEventListener("input", function(){ $("fl-mkt").style.display = isEU(this.value) ? "flex" : "none"; });
 
   getLink().then(function(res){
     link = res;
@@ -246,7 +251,7 @@
     if (!ok) return;
 
     var b = $("go"); b.disabled = true; b.classList.add("busy"); $("go-t").textContent = "Saving…";
-    var payload = { a:"submit", s:slug, vid:vid, ref:ref, test:isTest, name:v.name, email:v.email, country:v.country, desig:v.desig, consent:"notice" };
+    var payload = { a:"submit", s:slug, vid:vid, ref:ref, test:isTest, name:v.name, email:v.email, country:v.country, desig:v.desig, consent:"notice", mkt: isEU(v.country) ? $("mkt").checked : null };
     post(payload, true).then(function(r){
       if (r && r.ok && r.url) {
         if (r.platform) {
